@@ -588,7 +588,7 @@ function Mining() {
       <div className="flex items-baseline justify-between">
         <h2 className="label-eyebrow">Mining · last {blockCount} blocks</h2>
         <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-          #{stats.startBlock.toLocaleString()} – #{stats.endBlock.toLocaleString()}
+          #{startBlock.toLocaleString()} – #{endBlock.toLocaleString()}
         </span>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
