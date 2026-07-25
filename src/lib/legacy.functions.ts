@@ -114,9 +114,10 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
       points.push({ timestamp: tNow, avgHashrate: hashrate });
     }
     // Current hashrate: use the most recent difficulty against the target
-    // block time (600s for ISK), matching what `getnetworkhashps` reports.
+    // block time (180s — Iskander Coin mines 3-minute blocks).
     const latest = sorted[sorted.length - 1];
-    const currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 600 : 0;
+    const currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 180 : 0;
+
     return { hashrates: points, currentHashrate };
   });
 

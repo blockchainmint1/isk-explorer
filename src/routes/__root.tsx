@@ -92,13 +92,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "ISK Explorer — Iskander Coin Block Explorer" },
-      { name: "description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
-      { property: "og:description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
-      { name: "twitter:description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f5cdd10e-2bdf-4ed6-acac-aa956f8892b6/id-preview-7ddd7515--97d01727-97c2-46ad-bb3c-6b20ff557eeb.lovable.app-1781434145103.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f5cdd10e-2bdf-4ed6-acac-aa956f8892b6/id-preview-7ddd7515--97d01727-97c2-46ad-bb3c-6b20ff557eeb.lovable.app-1781434145103.png" },
+      {
+        name: "twitter:description",
+        content:
+          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
+      },
+
     ],
     links: [
       {
