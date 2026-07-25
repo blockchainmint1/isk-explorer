@@ -25,7 +25,7 @@ export interface AddressLabel {
 // role is public knowledge.
 export const ADDRESS_LABELS: AddressLabel[] = [
   {
-    address: "T9jXaMFXhu8XoNqSPFTmZ8T1BpXaHM4vGA",
+    address: "K9jXaMFXhu8XoNqSPFTmZ8T1BpXaHM4vGA",
     name: "Iskander Coin Foundation — Reserve",
     category: "team",
     description:
@@ -33,13 +33,14 @@ export const ADDRESS_LABELS: AddressLabel[] = [
     url: "https://iskandercoin.com",
   },
   {
-    address: "TBurnBurnBurnBurnBurnBurnBurnBurn",
+    address: "KBurnBurnBurnBurnBurnBurnBurnBurn",
     name: "Burn address",
     category: "burn",
     description:
       "Unspendable address used to permanently remove coins from circulation. Placeholder — replace with the real burn address.",
   },
 ];
+
 
 const BY_ADDRESS = new Map(
   ADDRESS_LABELS.map((l) => [l.address, l] as const),
