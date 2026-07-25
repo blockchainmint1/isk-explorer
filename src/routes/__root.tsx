@@ -246,9 +246,16 @@ function SiteFooter() {
                 Build on ISK
               </a>
             </li>
+            <li>
+              <a href="https://cryptopop.asia/api" target="_blank" rel="noreferrer" className="hover:text-foreground">
+                Omni L2 docs
+              </a>
+            </li>
             <li><Link to="/claim" className="hover:text-foreground">Claim Address</Link></li>
+            <li><Link to="/manifesto" className="hover:text-foreground">Manifesto</Link></li>
             <li><Link to="/privacy" className="hover:text-foreground">Privacy</Link></li>
             <li><Link to="/terms" className="hover:text-foreground">Terms</Link></li>
+
           </ul>
         </div>
       </div>
