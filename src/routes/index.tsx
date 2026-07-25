@@ -286,11 +286,8 @@ function Market() {
       <div className="flex items-baseline justify-between">
         <h2 className="label-eyebrow">Market</h2>
         <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-          {market.source === "coinmarketcap"
-            ? "via CoinMarketCap"
-            : market.source === "coingecko"
-              ? "via CoinGecko"
-              : "no source"}
+          {marketSourceLabel(market.source)}
+
           {market.rank ? ` · rank #${market.rank}` : ""}
         </span>
       </div>
