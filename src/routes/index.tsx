@@ -174,11 +174,10 @@ function Charts() {
       day: "numeric",
     });
 
-  const historySource = history?.source === "coinmarketcap"
-    ? "via CoinMarketCap"
-    : history?.source === "coingecko"
-      ? "via CoinGecko"
-      : "";
+  const historySource = history?.points?.length
+    ? marketSourceLabel(history.source)
+    : "";
+
 
   return (
     <section className="grid gap-3 md:grid-cols-3">
