@@ -66,7 +66,7 @@ function TermsPage() {
           Trademarks
         </h2>
         <p>
-          "Iskander Coin", "ISK", and the lone-star mark belong to their respective
+          "Iskander Coin", "ISK", and the Iskander mark belong to their respective
           owners. This explorer is community-built and unofficial unless stated
           otherwise.
         </p>

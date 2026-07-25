@@ -208,7 +208,7 @@ function SiteFooter() {
             >
               honest.money
             </a>{" "}
-            ecosystem. Honest money, mined in Texas. 3-minute blocks. Sub-cent fees.
+            ecosystem. Honest money, mined by individuals. 3-minute blocks. Sub-cent fees.
           </p>
           <p>
             Data from{" "}
@@ -255,7 +255,7 @@ function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-3 text-[11px] text-muted-foreground/70 font-mono flex flex-wrap justify-between gap-2">
           <span>© 2026 ISK Explorer · unofficial, community-built</span>
-          <span>Mined in Texas 🤠</span>
+          <span>Honest money, mined by individuals.</span>
         </div>
       </div>
     </footer>

@@ -40,7 +40,7 @@ async function fromCmc(apiKey: string): Promise<MarketData | null> {
   if (!res.ok) return null;
   const j: any = await res.json();
   // Symbol responses come back as an array keyed by symbol. Pick the entry
-  // whose slug looks like texitcoin in case CMC ever lists a colliding ISK.
+  // whose slug looks like iskandercoin in case CMC ever lists a colliding ISK.
   const arr = j?.data?.ISK;
   if (!arr) return null;
   const list: any[] = Array.isArray(arr) ? arr : [arr];

@@ -122,7 +122,7 @@ function Index() {
             The chain, <span className="text-primary">right now.</span>
           </h1>
           <p className="text-muted-foreground max-w-xl text-sm">
-            Honest money, mined in Texas. Browse blocks, transactions, and
+            Honest money, mined by individuals. Browse blocks, transactions, and
             addresses on the Iskander Coin network. 3-minute blocks. Sub-cent fees.
           </p>
         </div>
