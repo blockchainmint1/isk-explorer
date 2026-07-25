@@ -173,11 +173,12 @@ function MarketsPage() {
       <section className="space-y-3">
         <div className="flex items-baseline justify-between flex-wrap gap-2">
           <h2 className="label-eyebrow">Where to trade</h2>
-          {tickers?.source === "coingecko" && (
+          {tickers?.source === "bitmart" && (
             <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-              live · via CoinGecko
+              live · via BitMart
             </span>
           )}
+
         </div>
         <TickerTable tickers={tickers?.tickers ?? []} />
         <p className="text-xs text-muted-foreground">
