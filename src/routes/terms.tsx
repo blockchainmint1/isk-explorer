@@ -3,15 +3,15 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms — TXC Explorer" },
+      { title: "Terms — ISK Explorer" },
       {
         name: "description",
-        content: "Terms of use for the TXC Explorer block explorer.",
+        content: "Terms of use for the ISK Explorer block explorer.",
       },
-      { property: "og:title", content: "TXC Explorer — Terms" },
+      { property: "og:title", content: "ISK Explorer — Terms" },
       {
         property: "og:description",
-        content: "Terms of use for the TXC Explorer.",
+        content: "Terms of use for the ISK Explorer.",
       },
     ],
   }),
@@ -31,8 +31,8 @@ function TermsPage() {
 
       <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
         <p>
-          TXC Explorer is provided as-is, for informational purposes. It surfaces
-          public, on-chain TEXITcoin data fetched from third-party APIs.
+          ISK Explorer is provided as-is, for informational purposes. It surfaces
+          public, on-chain Iskander Coin data fetched from third-party APIs.
         </p>
 
         <h2 className="text-base font-semibold text-foreground pt-2">
@@ -66,7 +66,7 @@ function TermsPage() {
           Trademarks
         </h2>
         <p>
-          "TEXITcoin", "TXC", and the lone-star mark belong to their respective
+          "Iskander Coin", "ISK", and the lone-star mark belong to their respective
           owners. This explorer is community-built and unofficial unless stated
           otherwise.
         </p>

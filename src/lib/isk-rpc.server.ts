@@ -1,4 +1,4 @@
-// Server-only helper for TEXITcoin JSON-RPC calls to txcd/txitcoind.
+// Server-only helper for Iskander Coin JSON-RPC calls to the Iskander Coin node daemon.
 // Import ONLY from inside a server-function `.handler()` body or a server
 // route handler body via dynamic import — never at module scope of a route
 // file or a `*.functions.ts` module.
@@ -86,7 +86,7 @@ export interface RpcTxOutSet {
   bogosize?: number;
   hash_serialized_2?: string;
   disk_size?: number;
-  total_amount: number; // TXC
+  total_amount: number; // ISK
 }
 
 export interface RpcChainInfo {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { api, formatBytes } from "@/lib/txc-api";
+import { api, formatBytes } from "@/lib/isk-api";
 import { StatTile } from "@/components/StatTile";
 
 const mempoolQO = queryOptions({
@@ -22,16 +22,16 @@ const feesQO = queryOptions({
 export const Route = createFileRoute("/mempool")({
   head: () => ({
     meta: [
-      { title: "Mempool — TXC Explorer" },
+      { title: "Mempool — ISK Explorer" },
       {
         name: "description",
         content:
-          "Live TEXITcoin mempool: pending transaction count, virtual size, total fees, and fee recommendations.",
+          "Live Iskander Coin mempool: pending transaction count, virtual size, total fees, and fee recommendations.",
       },
-      { property: "og:title", content: "TEXITcoin Mempool" },
+      { property: "og:title", content: "Iskander Coin Mempool" },
       {
         property: "og:description",
-        content: "Pending TEXITcoin transactions, fees, and 2-hour traffic.",
+        content: "Pending Iskander Coin transactions, fees, and 2-hour traffic.",
       },
     ],
   }),
@@ -59,7 +59,7 @@ function MempoolPage() {
           Pending transactions
         </h1>
         <p className="text-sm text-muted-foreground max-w-xl">
-          What's currently waiting to be confirmed on the TEXITcoin network.
+          What's currently waiting to be confirmed on the Iskander Coin network.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ function MempoolPage() {
           label="Total fees"
           value={
             m.total_fee != null
-              ? `${(m.total_fee / 1e8).toFixed(8)} TXC`
+              ? `${(m.total_fee / 1e8).toFixed(8)} ISK`
               : "—"
           }
         />

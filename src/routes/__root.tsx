@@ -77,26 +77,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TXC Explorer — TEXITcoin Block Explorer" },
+      { title: "ISK Explorer — Iskander Coin Block Explorer" },
       {
         name: "description",
         content:
-          "Browse blocks, transactions, and addresses on the TEXITcoin (TXC) network.",
+          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
       },
-      { name: "author", content: "TXC Explorer" },
-      { property: "og:title", content: "TXC Explorer — TEXITcoin Block Explorer" },
+      { name: "author", content: "ISK Explorer" },
+      { property: "og:title", content: "ISK Explorer — Iskander Coin Block Explorer" },
       {
         property: "og:description",
         content:
-          "Browse blocks, transactions, and addresses on the TEXITcoin (TXC) network.",
+          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "TXC Explorer — TEXITcoin Block Explorer" },
-      { name: "description", content: "TEXITcoin Explorer allows users to view and analyze TEXITcoin blockchain data." },
-      { property: "og:description", content: "TEXITcoin Explorer allows users to view and analyze TEXITcoin blockchain data." },
-      { name: "twitter:description", content: "TEXITcoin Explorer allows users to view and analyze TEXITcoin blockchain data." },
+      { name: "twitter:title", content: "ISK Explorer — Iskander Coin Block Explorer" },
+      { name: "description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
+      { property: "og:description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
+      { name: "twitter:description", content: "Iskander Coin Explorer allows users to view and analyze Iskander Coin blockchain data." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f5cdd10e-2bdf-4ed6-acac-aa956f8892b6/id-preview-7ddd7515--97d01727-97c2-46ad-bb3c-6b20ff557eeb.lovable.app-1781434145103.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f5cdd10e-2bdf-4ed6-acac-aa956f8892b6/id-preview-7ddd7515--97d01727-97c2-46ad-bb3c-6b20ff557eeb.lovable.app-1781434145103.png" },
     ],
@@ -213,12 +213,12 @@ function SiteFooter() {
           <p>
             Data from{" "}
             <a
-              href="https://api.mempool.texitcoin.org"
+              href="https://api.mempool.iskandercoin.com"
               target="_blank"
               rel="noreferrer"
               className="text-foreground hover:text-primary font-mono"
             >
-              api.mempool.texitcoin.org
+              api.mempool.iskandercoin.com
             </a>
           </p>
         </div>
@@ -237,13 +237,13 @@ function SiteFooter() {
           <div className="label-eyebrow">More</div>
           <ul className="space-y-1.5">
             <li>
-              <a href="https://texitcoin.org" target="_blank" rel="noreferrer" className="hover:text-foreground">
-                texitcoin.org
+              <a href="https://iskandercoin.com" target="_blank" rel="noreferrer" className="hover:text-foreground">
+                iskandercoin.com
               </a>
             </li>
             <li>
-              <a href="https://texitcoin.org/build" target="_blank" rel="noreferrer" className="hover:text-foreground">
-                Build on TXC
+              <a href="https://iskandercoin.com/build" target="_blank" rel="noreferrer" className="hover:text-foreground">
+                Build on ISK
               </a>
             </li>
             <li><Link to="/claim" className="hover:text-foreground">Claim Address</Link></li>
@@ -254,7 +254,7 @@ function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-6xl px-4 py-3 text-[11px] text-muted-foreground/70 font-mono flex flex-wrap justify-between gap-2">
-          <span>© 2026 TXC Explorer · unofficial, community-built</span>
+          <span>© 2026 ISK Explorer · unofficial, community-built</span>
           <span>Mined in Texas 🤠</span>
         </div>
       </div>

@@ -11,7 +11,7 @@ export function Logo({ className = "" }: { className?: string }) {
 }
 
 export function LogoMark({ className = "" }: { className?: string }) {
-  // Stylized lone-star / TXC diamond mark
+  // Stylized lone-star / ISK diamond mark
   return (
     <svg
       viewBox="0 0 32 32"

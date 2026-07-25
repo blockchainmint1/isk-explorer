@@ -1,4 +1,4 @@
-import type { HashrateResponse } from "@/lib/txc-api";
+import type { HashrateResponse } from "@/lib/isk-api";
 
 export function HashrateSparkline({
   data,

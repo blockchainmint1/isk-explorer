@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
-import { shortHash } from "@/lib/txc-api";
+import { shortHash } from "@/lib/isk-api";
 
 type Kind = "block" | "tx" | "address";
 

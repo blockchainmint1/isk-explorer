@@ -8,7 +8,7 @@ import {
   formatHashrate,
   formatSats,
   type Block,
-} from "@/lib/txc-api";
+} from "@/lib/isk-api";
 import { SearchBar } from "@/components/SearchBar";
 import { StatTile } from "@/components/StatTile";
 import { HashLink } from "@/components/HashLink";
@@ -46,7 +46,7 @@ const hashrateQO = queryOptions({
   staleTime: 2 * 60_000,
 });
 const marketQO = queryOptions({
-  queryKey: ["market", "txc"],
+  queryKey: ["market", "isk"],
   queryFn: () => getMarketData(),
   refetchInterval: 60_000,
   retry: 1,
@@ -69,7 +69,7 @@ const rewardQO = queryOptions({
   refetchInterval: 120_000,
 });
 const priceHistoryQO = queryOptions({
-  queryKey: ["market", "txc", "history"],
+  queryKey: ["market", "isk", "history"],
   queryFn: () => getPriceHistory(),
   refetchInterval: 5 * 60_000,
   retry: 1,
@@ -78,20 +78,20 @@ const priceHistoryQO = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TXC Explorer — TEXITcoin Block Explorer" },
+      { title: "ISK Explorer — Iskander Coin Block Explorer" },
       {
         name: "description",
         content:
-          "Live TEXITcoin (TXC) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
       },
       {
         property: "og:title",
-        content: "TXC Explorer — TEXITcoin Block Explorer",
+        content: "ISK Explorer — Iskander Coin Block Explorer",
       },
       {
         property: "og:description",
         content:
-          "Live TEXITcoin (TXC) network stats and the latest confirmed blocks.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks.",
       },
     ],
   }),
@@ -109,7 +109,7 @@ function Index() {
       <section className="space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="label-eyebrow">TEXITcoin · TXC</span>
+            <span className="label-eyebrow">Iskander Coin · ISK</span>
             <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -123,7 +123,7 @@ function Index() {
           </h1>
           <p className="text-muted-foreground max-w-xl text-sm">
             Honest money, mined in Texas. Browse blocks, transactions, and
-            addresses on the TEXITcoin network. 3-minute blocks. Sub-cent fees.
+            addresses on the Iskander Coin network. 3-minute blocks. Sub-cent fees.
           </p>
         </div>
         <SearchBar size="lg" />
@@ -316,7 +316,7 @@ function Market() {
         />
         <StatTile
           label="Circulating supply"
-          value={`${Math.round(circulating).toLocaleString()} TXC`}
+          value={`${Math.round(circulating).toLocaleString()} ISK`}
           sub={
             market.maxSupply
               ? `of ${Math.round(market.maxSupply).toLocaleString()} max`

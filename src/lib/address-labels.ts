@@ -1,4 +1,4 @@
-// Curated registry of well-known TEXITcoin addresses. Edit this file to add,
+// Curated registry of well-known Iskander Coin addresses. Edit this file to add,
 // remove, or update labels — no backend required. Signature-verified
 // user-submitted claims can layer on top of this later.
 
@@ -26,11 +26,11 @@ export interface AddressLabel {
 export const ADDRESS_LABELS: AddressLabel[] = [
   {
     address: "T9jXaMFXhu8XoNqSPFTmZ8T1BpXaHM4vGA",
-    name: "TEXITcoin Foundation — Reserve",
+    name: "Iskander Coin Foundation — Reserve",
     category: "team",
     description:
-      "Long-term reserve address held by the TEXITcoin Foundation. Placeholder — replace with the real address.",
-    url: "https://texitcoin.org",
+      "Long-term reserve address held by the Iskander Coin Foundation. Placeholder — replace with the real address.",
+    url: "https://iskandercoin.com",
   },
   {
     address: "TBurnBurnBurnBurnBurnBurnBurnBurn",
@@ -73,7 +73,7 @@ export const CATEGORY_META: Record<
   },
   team: {
     label: "Team & Foundation",
-    description: "Addresses controlled by the TEXITcoin team or Foundation.",
+    description: "Addresses controlled by the Iskander Coin team or Foundation.",
   },
   exchange: {
     label: "Exchanges",

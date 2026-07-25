@@ -30,7 +30,7 @@ const EMPTY: MarketData = {
 
 async function fromCmc(apiKey: string): Promise<MarketData | null> {
   const url =
-    "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest?symbol=TXC&convert=USD";
+    "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest?symbol=ISK&convert=USD";
   const res = await fetch(url, {
     headers: {
       "X-CMC_PRO_API_KEY": apiKey,
@@ -40,12 +40,12 @@ async function fromCmc(apiKey: string): Promise<MarketData | null> {
   if (!res.ok) return null;
   const j: any = await res.json();
   // Symbol responses come back as an array keyed by symbol. Pick the entry
-  // whose slug looks like texitcoin in case CMC ever lists a colliding TXC.
-  const arr = j?.data?.TXC;
+  // whose slug looks like texitcoin in case CMC ever lists a colliding ISK.
+  const arr = j?.data?.ISK;
   if (!arr) return null;
   const list: any[] = Array.isArray(arr) ? arr : [arr];
   const coin =
-    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("texit")) ??
+    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("iskander")) ??
     list[0];
   if (!coin) return null;
   const q = coin.quote?.USD ?? {};
@@ -66,7 +66,7 @@ async function fromCmc(apiKey: string): Promise<MarketData | null> {
 
 async function fromCoinGecko(): Promise<MarketData | null> {
   const res = await fetch(
-    "https://api.coingecko.com/api/v3/coins/texitcoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
+    "https://api.coingecko.com/api/v3/coins/iskandercoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
   );
   if (!res.ok) return null;
   const j: any = await res.json();
@@ -125,7 +125,7 @@ async function cmcHistory(
 ): Promise<{ points: PricePoint[]; source: string } | null> {
   const url =
     "https://pro-api.coinmarketcap.com/v2/cryptocurrency/ohlcv/historical" +
-    `?symbol=TXC&time_period=daily&count=${days}&convert=USD`;
+    `?symbol=ISK&time_period=daily&count=${days}&convert=USD`;
   const res = await fetch(url, {
     headers: { "X-CMC_PRO_API_KEY": apiKey, accept: "application/json" },
   });
@@ -134,11 +134,11 @@ async function cmcHistory(
     return null;
   }
   const j: any = await res.json();
-  const arr = j?.data?.TXC;
+  const arr = j?.data?.ISK;
   if (!arr) return null;
   const list: any[] = Array.isArray(arr) ? arr : [arr];
   const coin =
-    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("texit")) ??
+    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("iskander")) ??
     list[0];
   const quotes: any[] = coin?.quotes ?? [];
   if (!quotes.length) return null;
@@ -165,7 +165,7 @@ async function coinGeckoHistory(
   days: number,
 ): Promise<{ points: PricePoint[]; source: string }> {
   const res = await fetch(
-    `https://api.coingecko.com/api/v3/coins/texitcoin/market_chart?vs_currency=usd&days=${days}&interval=daily`,
+    `https://api.coingecko.com/api/v3/coins/iskandercoin/market_chart?vs_currency=usd&days=${days}&interval=daily`,
   );
   if (!res.ok) return { points: [], source: "coingecko" };
   const j: any = await res.json();
@@ -214,7 +214,7 @@ export const getPriceHistory = createServerFn({ method: "GET" }).handler(
 export interface Ticker {
   exchange: string;
   exchangeUrl?: string;
-  pair: string; // e.g. "TXC/USDT"
+  pair: string; // e.g. "ISK/USDT"
   priceUsd: number | null;
   volume24hUsd: number | null;
   tradeUrl?: string;
@@ -230,7 +230,7 @@ export const getMarketTickers = createServerFn({ method: "GET" }).handler(
   async (): Promise<Tickers> => {
     try {
       const res = await fetch(
-        "https://api.coingecko.com/api/v3/coins/texitcoin/tickers?include_exchange_logo=false&depth=false",
+        "https://api.coingecko.com/api/v3/coins/iskandercoin/tickers?include_exchange_logo=false&depth=false",
       );
       if (!res.ok) return { tickers: [], source: "none" };
       const j: any = await res.json();
@@ -241,7 +241,7 @@ export const getMarketTickers = createServerFn({ method: "GET" }).handler(
           exchangeUrl: t?.market?.identifier
             ? `https://www.coingecko.com/en/exchanges/${t.market.identifier}`
             : undefined,
-          pair: `${t?.base ?? "TXC"}/${t?.target ?? ""}`.replace(/\/$/, ""),
+          pair: `${t?.base ?? "ISK"}/${t?.target ?? ""}`.replace(/\/$/, ""),
           priceUsd: t?.converted_last?.usd ?? null,
           volume24hUsd: t?.converted_volume?.usd ?? null,
           tradeUrl: t?.trade_url ?? undefined,

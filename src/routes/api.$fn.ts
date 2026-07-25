@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 // Mirror the legacy Iquidus /api/<fn> surface that used to be served by
-// explorer.texitcoin.org. Everything is answered from txcd RPC directly so
+// explorer.iskandercoin.com. Everything is answered from the node RPC directly so
 // this survives cutting over the DNS to point at this app.
 
 const CORS = {
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/api/$fn")({
     handlers: {
       GET: async ({ request, params }) => {
         const url = new URL(request.url);
-        const { rpcCalls } = await import("@/lib/txc-rpc.server");
+        const { rpcCalls } = await import("@/lib/isk-rpc.server");
         try {
           switch (params.fn) {
             case "getdifficulty":
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/api/$fn")({
               return text(String(info.total_amount));
             }
             case "getmaxmoney":
-              // TEXITcoin hard cap.
+              // Iskander Coin hard cap.
               return text("2000000000");
             case "getvotelist":
               return json([]);
