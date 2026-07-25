@@ -4,6 +4,8 @@ import {
   getMarketData,
   getPriceHistory,
   getMarketTickers,
+  marketSourceLabel,
+
 } from "@/lib/market.functions";
 import { getMoneySupply } from "@/lib/legacy.functions";
 import { formatUsd } from "@/lib/coingecko";
@@ -80,12 +82,8 @@ function MarketsPage() {
   const change = market.priceChange24h;
   const changeColor = change >= 0 ? "text-emerald-400" : "text-destructive";
   const changeSign = change >= 0 ? "+" : "";
-  const source =
-    market.source === "coinmarketcap"
-      ? "via CoinMarketCap"
-      : market.source === "coingecko"
-        ? "via CoinGecko"
-        : "no source";
+  const source = marketSourceLabel(market.source);
+
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 space-y-10">
@@ -175,11 +173,12 @@ function MarketsPage() {
       <section className="space-y-3">
         <div className="flex items-baseline justify-between flex-wrap gap-2">
           <h2 className="label-eyebrow">Where to trade</h2>
-          {tickers?.source === "coingecko" && (
+          {tickers?.source === "bitmart" && (
             <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-              live · via CoinGecko
+              live · via BitMart
             </span>
           )}
+
         </div>
         <TickerTable tickers={tickers?.tickers ?? []} />
         <p className="text-xs text-muted-foreground">

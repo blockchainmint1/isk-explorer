@@ -13,8 +13,9 @@ import { SearchBar } from "@/components/SearchBar";
 import { StatTile } from "@/components/StatTile";
 import { HashLink } from "@/components/HashLink";
 import { formatUsd } from "@/lib/coingecko";
-import { getMarketData } from "@/lib/market.functions";
+import { getMarketData, marketSourceLabel } from "@/lib/market.functions";
 import { getPriceHistory } from "@/lib/market.functions";
+
 import {
   getMoneySupply,
   getNetworkHashps,
@@ -174,11 +175,10 @@ function Charts() {
       day: "numeric",
     });
 
-  const historySource = history?.source === "coinmarketcap"
-    ? "via CoinMarketCap"
-    : history?.source === "coingecko"
-      ? "via CoinGecko"
-      : "";
+  const historySource = history?.points?.length
+    ? marketSourceLabel(history.source)
+    : "";
+
 
   return (
     <section className="grid gap-3 md:grid-cols-3">
@@ -286,11 +286,8 @@ function Market() {
       <div className="flex items-baseline justify-between">
         <h2 className="label-eyebrow">Market</h2>
         <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-          {market.source === "coinmarketcap"
-            ? "via CoinMarketCap"
-            : market.source === "coingecko"
-              ? "via CoinGecko"
-              : "no source"}
+          {marketSourceLabel(market.source)}
+
           {market.rank ? ` · rank #${market.rank}` : ""}
         </span>
       </div>

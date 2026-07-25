@@ -1,5 +1,18 @@
 import { createServerFn } from "@tanstack/react-start";
 
+const ISK_API = "https://api.mempool.iskandercoin.com/api/v1";
+const BITMART = "https://api-cloud.bitmart.com/spot/quotation/v3";
+const BITMART_SYMBOL = "ISK$_USDT";
+const BITMART_SYMBOL_ENC = encodeURIComponent(BITMART_SYMBOL);
+const BITMART_TRADE_URL = `https://www.bitmart.com/trade/en-US?symbol=${BITMART_SYMBOL_ENC}`;
+
+export type MarketSource =
+  | "bitmart"
+  | "iskandercoin"
+  | "coinmarketcap"
+  | "coingecko"
+  | "none";
+
 export interface MarketData {
   priceUsd: number;
   marketCapUsd: number;
@@ -9,9 +22,11 @@ export interface MarketData {
   priceChange24h: number;
   priceChange7d: number | null;
   volume24hUsd: number;
+  high24h: number | null;
+  low24h: number | null;
   rank: number | null;
   lastUpdated: string;
-  source: "coinmarketcap" | "coingecko" | "none";
+  source: MarketSource;
 }
 
 const EMPTY: MarketData = {
@@ -23,166 +38,135 @@ const EMPTY: MarketData = {
   priceChange24h: 0,
   priceChange7d: null,
   volume24hUsd: 0,
+  high24h: null,
+  low24h: null,
   rank: null,
   lastUpdated: "",
   source: "none",
 };
 
-async function fromCmc(apiKey: string): Promise<MarketData | null> {
-  const url =
-    "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest?symbol=ISK&convert=USD";
-  const res = await fetch(url, {
-    headers: {
-      "X-CMC_PRO_API_KEY": apiKey,
-      accept: "application/json",
-    },
-  });
-  if (!res.ok) return null;
-  const j: any = await res.json();
-  // Symbol responses come back as an array keyed by symbol. Pick the entry
-  // whose slug looks like iskandercoin in case CMC ever lists a colliding ISK.
-  const arr = j?.data?.ISK;
-  if (!arr) return null;
-  const list: any[] = Array.isArray(arr) ? arr : [arr];
-  const coin =
-    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("iskander")) ??
-    list[0];
-  if (!coin) return null;
-  const q = coin.quote?.USD ?? {};
+async function getJson(url: string, init?: RequestInit): Promise<any | null> {
+  try {
+    const res = await fetch(url, {
+      ...init,
+      headers: { accept: "application/json", ...(init?.headers ?? {}) },
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    console.error("fetch failed", url, err);
+    return null;
+  }
+}
+
+/** BitMart v3 ticker tuple positions. */
+interface BitmartTicker {
+  last: number;
+  volumeBase: number;
+  volumeQuote: number;
+  open24h: number;
+  high24h: number;
+  low24h: number;
+  fluctuation: number; // fraction, e.g. 0.03066 = +3.066%
+  ts: number;
+}
+
+async function bitmartTicker(): Promise<BitmartTicker | null> {
+  const j = await getJson(`${BITMART}/ticker?symbol=${BITMART_SYMBOL_ENC}`);
+  const d = j?.data;
+  if (!d) return null;
+  const n = (v: unknown) => (v == null ? 0 : Number(v));
+  // v3 ticker returns an object; older shapes return the raw array.
+  if (Array.isArray(d)) {
+    return {
+      last: n(d[1]),
+      volumeBase: n(d[2]),
+      volumeQuote: n(d[3]),
+      open24h: n(d[4]),
+      high24h: n(d[5]),
+      low24h: n(d[6]),
+      fluctuation: n(d[7]),
+      ts: n(d[12]),
+    };
+  }
   return {
-    priceUsd: q.price ?? 0,
-    marketCapUsd: q.market_cap ?? 0,
-    circulatingSupply: coin.circulating_supply ?? 0,
-    totalSupply: coin.total_supply ?? null,
-    maxSupply: coin.max_supply ?? null,
-    priceChange24h: q.percent_change_24h ?? 0,
-    priceChange7d: q.percent_change_7d ?? null,
-    volume24hUsd: q.volume_24h ?? 0,
-    rank: coin.cmc_rank ?? null,
-    lastUpdated: q.last_updated ?? coin.last_updated ?? "",
-    source: "coinmarketcap",
+    last: n(d.last),
+    volumeBase: n(d.v_24h),
+    volumeQuote: n(d.qv_24h),
+    open24h: n(d.open_24h),
+    high24h: n(d.high_24h),
+    low24h: n(d.low_24h),
+    fluctuation: n(d.fluctuation),
+    ts: n(d.ts),
   };
 }
 
-async function fromCoinGecko(): Promise<MarketData | null> {
-  const res = await fetch(
-    "https://api.coingecko.com/api/v3/coins/iskandercoin?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false",
-  );
-  if (!res.ok) return null;
-  const j: any = await res.json();
-  const m = j.market_data ?? {};
-  const priceUsd = m.current_price?.usd ?? 0;
-  const totalSupply = m.total_supply ?? null;
-  let circulating = m.circulating_supply ?? 0;
-  if (!circulating && totalSupply) circulating = totalSupply;
-  let mcap = m.market_cap?.usd ?? 0;
-  if (!mcap && circulating && priceUsd) mcap = priceUsd * circulating;
-  return {
-    priceUsd,
-    marketCapUsd: mcap,
-    circulatingSupply: circulating,
-    totalSupply,
-    maxSupply: m.max_supply ?? null,
-    priceChange24h: m.price_change_percentage_24h ?? 0,
-    priceChange7d: m.price_change_percentage_7d ?? null,
-    volume24hUsd: m.total_volume?.usd ?? 0,
-    rank: j.market_cap_rank ?? null,
-    lastUpdated: m.last_updated ?? "",
-    source: "coingecko",
-  };
+/** Circulating / max supply straight from the ISK indexer. */
+async function iskSupply(): Promise<{
+  circulating: number;
+  max: number | null;
+} | null> {
+  const j = await getJson(`${ISK_API}/supply`);
+  if (!j) return null;
+  const circulating = Number(j.circulating ?? 0);
+  if (!circulating) return null;
+  return { circulating, max: j.max != null ? Number(j.max) : 50_000_000 };
+}
+
+/** Mempool-compatible price feed served by the ISK API (BitMart-backed). */
+async function iskPrice(): Promise<number | null> {
+  const j = await getJson(`${ISK_API}/prices`);
+  const usd = Number(j?.USD ?? 0);
+  return usd > 0 ? usd : null;
 }
 
 export const getMarketData = createServerFn({ method: "GET" }).handler(
   async (): Promise<MarketData> => {
-    const key = process.env.CMC_API;
-    if (key) {
-      try {
-        const cmc = await fromCmc(key);
-        if (cmc && cmc.priceUsd > 0) return cmc;
-      } catch (err) {
-        console.error("CMC fetch failed:", err);
-      }
+    const [ticker, supply, apiPrice, history] = await Promise.all([
+      bitmartTicker(),
+      iskSupply(),
+      iskPrice(),
+      bitmartHistory(8),
+    ]);
+
+    const priceUsd = ticker?.last || apiPrice || 0;
+    if (!priceUsd) return EMPTY;
+
+    const circulating = supply?.circulating ?? 0;
+    const maxSupply = supply?.max ?? 50_000_000;
+
+    // 7d change from daily candles when we have at least a week of history.
+    let change7d: number | null = null;
+    const pts = history?.points ?? [];
+    if (pts.length >= 2) {
+      const first = pts[0].p;
+      if (first > 0) change7d = ((priceUsd - first) / first) * 100;
     }
-    try {
-      const cg = await fromCoinGecko();
-      if (cg) return cg;
-    } catch (err) {
-      console.error("CoinGecko fetch failed:", err);
-    }
-    return EMPTY;
+
+    return {
+      priceUsd,
+      marketCapUsd: circulating * priceUsd,
+      circulatingSupply: circulating,
+      totalSupply: circulating || null,
+      maxSupply,
+      priceChange24h: ticker ? ticker.fluctuation * 100 : 0,
+      priceChange7d: change7d,
+      volume24hUsd: ticker?.volumeQuote ?? 0,
+      high24h: ticker?.high24h ?? null,
+      low24h: ticker?.low24h ?? null,
+      rank: null,
+      lastUpdated: new Date(
+        ticker?.ts ? ticker.ts : Date.now(),
+      ).toISOString(),
+      source: ticker ? "bitmart" : "iskandercoin",
+    };
   },
 );
 
 export interface PricePoint {
   t: number; // unix seconds
   p: number; // usd price
-  v?: number; // usd volume (optional, from CMC OHLCV)
-}
-
-async function cmcHistory(
-  apiKey: string,
-  days: number,
-): Promise<{ points: PricePoint[]; source: string } | null> {
-  const url =
-    "https://pro-api.coinmarketcap.com/v2/cryptocurrency/ohlcv/historical" +
-    `?symbol=ISK&time_period=daily&count=${days}&convert=USD`;
-  const res = await fetch(url, {
-    headers: { "X-CMC_PRO_API_KEY": apiKey, accept: "application/json" },
-  });
-  if (!res.ok) {
-    console.error("CMC history HTTP", res.status, await res.text());
-    return null;
-  }
-  const j: any = await res.json();
-  const arr = j?.data?.ISK;
-  if (!arr) return null;
-  const list: any[] = Array.isArray(arr) ? arr : [arr];
-  const coin =
-    list.find((c) => String(c?.slug ?? "").toLowerCase().includes("iskander")) ??
-    list[0];
-  const quotes: any[] = coin?.quotes ?? [];
-  if (!quotes.length) return null;
-  const points = quotes
-    .map((q) => {
-      const usd = q.quote?.USD ?? {};
-      const ts = usd.timestamp ?? q.time_close ?? q.time_open;
-      const price = usd.close ?? usd.price;
-      const vol = usd.volume_24h ?? usd.volume ?? undefined;
-      if (!ts || price == null) return null;
-      const pt: PricePoint = {
-        t: Math.floor(new Date(ts).getTime() / 1000),
-        p: Number(price),
-      };
-      if (vol != null) pt.v = Number(vol);
-      return pt;
-    })
-    .filter((x): x is PricePoint => x !== null)
-    .sort((a, b) => a.t - b.t);
-  return { points, source: "coinmarketcap" };
-}
-
-async function coinGeckoHistory(
-  days: number,
-): Promise<{ points: PricePoint[]; source: string }> {
-  const res = await fetch(
-    `https://api.coingecko.com/api/v3/coins/iskandercoin/market_chart?vs_currency=usd&days=${days}&interval=daily`,
-  );
-  if (!res.ok) return { points: [], source: "coingecko" };
-  const j: any = await res.json();
-  const prices: [number, number][] = j?.prices ?? [];
-  const vols: [number, number][] = j?.total_volumes ?? [];
-  const volMap = new Map<number, number>();
-  for (const [ms, v] of vols) {
-    volMap.set(Math.floor(ms / 1000), v);
-  }
-  const points = prices.map(([ms, p]) => {
-    const t = Math.floor(ms / 1000);
-    const pt: PricePoint = { t, p };
-    const v = volMap.get(t);
-    if (v != null) pt.v = v;
-    return pt;
-  });
-  return { points, source: "coingecko" };
+  v?: number; // usd volume
 }
 
 export interface PriceHistory {
@@ -190,24 +174,34 @@ export interface PriceHistory {
   source: string;
 }
 
+/** Daily candles from BitMart: [t, open, high, low, close, baseVol, quoteVol] */
+async function bitmartHistory(days: number): Promise<PriceHistory | null> {
+  const before = Math.floor(Date.now() / 1000);
+  const j = await getJson(
+    `${BITMART}/klines?symbol=${BITMART_SYMBOL_ENC}&step=1440&before=${before}&limit=${days}`,
+  );
+  const rows: unknown[][] = j?.data ?? [];
+  if (!Array.isArray(rows) || !rows.length) return null;
+  const points = rows
+    .map((r) => {
+      const t = Number(r[0]);
+      const close = Number(r[4]);
+      const quoteVol = Number(r[6]);
+      if (!t || !Number.isFinite(close)) return null;
+      const pt: PricePoint = { t, p: close };
+      if (Number.isFinite(quoteVol)) pt.v = quoteVol;
+      return pt;
+    })
+    .filter((x): x is PricePoint => x !== null)
+    .sort((a, b) => a.t - b.t);
+  if (!points.length) return null;
+  return { points, source: "bitmart" };
+}
+
 export const getPriceHistory = createServerFn({ method: "GET" }).handler(
   async (): Promise<PriceHistory> => {
-    const days = 30;
-    const key = process.env.CMC_API;
-    if (key) {
-      try {
-        const cmc = await cmcHistory(key, days);
-        if (cmc && cmc.points.length) return cmc;
-      } catch (err) {
-        console.error("CMC history fetch failed:", err);
-      }
-    }
-    try {
-      return await coinGeckoHistory(days);
-    } catch (err) {
-      console.error("CoinGecko history fetch failed:", err);
-      return { points: [], source: "none" };
-    }
+    const hist = await bitmartHistory(30);
+    return hist ?? { points: [], source: "none" };
   },
 );
 
@@ -223,37 +217,41 @@ export interface Ticker {
 
 export interface Tickers {
   tickers: Ticker[];
-  source: "coingecko" | "none";
+  source: "bitmart" | "none";
 }
 
 export const getMarketTickers = createServerFn({ method: "GET" }).handler(
   async (): Promise<Tickers> => {
-    try {
-      const res = await fetch(
-        "https://api.coingecko.com/api/v3/coins/iskandercoin/tickers?include_exchange_logo=false&depth=false",
-      );
-      if (!res.ok) return { tickers: [], source: "none" };
-      const j: any = await res.json();
-      const raw: any[] = j?.tickers ?? [];
-      const tickers: Ticker[] = raw
-        .map((t) => ({
-          exchange: t?.market?.name ?? "Unknown",
-          exchangeUrl: t?.market?.identifier
-            ? `https://www.coingecko.com/en/exchanges/${t.market.identifier}`
-            : undefined,
-          pair: `${t?.base ?? "ISK"}/${t?.target ?? ""}`.replace(/\/$/, ""),
-          priceUsd: t?.converted_last?.usd ?? null,
-          volume24hUsd: t?.converted_volume?.usd ?? null,
-          tradeUrl: t?.trade_url ?? undefined,
-          lastTraded: t?.last_traded_at ?? undefined,
-        }))
-        .sort(
-          (a, b) => (b.volume24hUsd ?? 0) - (a.volume24hUsd ?? 0),
-        );
-      return { tickers, source: "coingecko" };
-    } catch (err) {
-      console.error("CG tickers fetch failed:", err);
-      return { tickers: [], source: "none" };
-    }
+    const t = await bitmartTicker();
+    if (!t) return { tickers: [], source: "none" };
+    return {
+      tickers: [
+        {
+          exchange: "BitMart",
+          exchangeUrl: "https://www.bitmart.com",
+          pair: "ISK/USDT",
+          priceUsd: t.last,
+          volume24hUsd: t.volumeQuote,
+          tradeUrl: BITMART_TRADE_URL,
+          lastTraded: t.ts ? new Date(t.ts).toISOString() : undefined,
+        },
+      ],
+      source: "bitmart",
+    };
   },
 );
+
+export function marketSourceLabel(source: string | undefined): string {
+  switch (source) {
+    case "bitmart":
+      return "via BitMart";
+    case "iskandercoin":
+      return "via ISK API";
+    case "coinmarketcap":
+      return "via CoinMarketCap";
+    case "coingecko":
+      return "via CoinGecko";
+    default:
+      return "no source";
+  }
+}
