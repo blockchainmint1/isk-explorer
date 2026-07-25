@@ -553,14 +553,29 @@ function LatestTransactions() {
 function Mining() {
   const stats = useQuery(rewardQO).data;
   const blocks = useSuspenseQuery(blocksQO).data;
-  if (!stats) return null;
-  const reward = Number(stats.totalReward);
-  const fees = Number(stats.totalFee);
-  const txs = Number(stats.totalTx);
-  const blockCount = stats.endBlock - stats.startBlock + 1;
-  const avgReward = reward / blockCount;
+
+  // The node's reward-stats endpoint can return nulls; fall back to deriving
+  // the same figures from the recent blocks we already have on screen.
+  const hasStats = stats != null && stats.startBlock != null && stats.endBlock != null;
+  const withReward = blocks.filter((b) => b.extras?.reward != null);
+  if (!hasStats && withReward.length === 0) return null;
+
+  const startBlock = hasStats ? stats!.startBlock : withReward[withReward.length - 1].height;
+  const endBlock = hasStats ? stats!.endBlock : withReward[0].height;
+  const reward = hasStats
+    ? Number(stats!.totalReward)
+    : withReward.reduce((s, b) => s + (b.extras?.reward ?? 0), 0);
+  const fees = hasStats
+    ? Number(stats!.totalFee)
+    : withReward.reduce((s, b) => s + (b.extras?.totalFees ?? 0), 0);
+  const txs = hasStats
+    ? Number(stats!.totalTx)
+    : withReward.reduce((s, b) => s + b.tx_count, 0);
+  const blockCount = hasStats ? endBlock - startBlock + 1 : withReward.length;
+  const avgReward = blockCount > 0 ? reward / blockCount : 0;
   const subsidy = reward - fees;
   const feePct = reward > 0 ? (fees / reward) * 100 : 0;
+
   // Top miner from the recent on-screen blocks (best-effort, mempool extras pool name).
   const poolCounts = new Map<string, number>();
   for (const b of blocks) {
@@ -573,7 +588,7 @@ function Mining() {
       <div className="flex items-baseline justify-between">
         <h2 className="label-eyebrow">Mining · last {blockCount} blocks</h2>
         <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
-          #{stats.startBlock.toLocaleString()} – #{stats.endBlock.toLocaleString()}
+          #{startBlock.toLocaleString()} – #{endBlock.toLocaleString()}
         </span>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

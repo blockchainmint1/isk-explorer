@@ -93,8 +93,8 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
       `https://api.mempool.iskandercoin.com/api/v1/mining/difficulty-adjustments/${upstreamPeriod}`,
       { headers: { accept: "application/json" } },
     );
-    if (!res.ok) return { hashrates: [], currentHashrate: 0 };
-    const raw = (await res.json()) as Adjustment[];
+    const raw = res.ok ? ((await res.json()) as Adjustment[]) : [];
+
     // Sort ascending by time so we can walk pairs chronologically.
     let sorted = [...raw].sort((a, b) => a[0] - b[0]);
     if (data.period === "7d") {
@@ -116,10 +116,32 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
     // Current hashrate: use the most recent difficulty against the target
     // block time (180s — Iskander Coin mines 3-minute blocks).
     const latest = sorted[sorted.length - 1];
-    const currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 180 : 0;
+    let currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 180 : 0;
+
+    // The difficulty-adjustments feed is empty on this node; fall back to the
+    // mining hashrate endpoint so the tile still shows a live figure.
+    if (!currentHashrate) {
+      try {
+        const alt = await fetch(
+          "https://api.mempool.iskandercoin.com/api/v1/mining/hashrate/3d",
+          { headers: { accept: "application/json" } },
+        );
+        if (alt.ok) {
+          const j = (await alt.json()) as {
+            currentHashrate?: number;
+            hashrates?: { timestamp: number; avgHashrate: number }[];
+          };
+          currentHashrate = j.currentHashrate ?? 0;
+          if (!points.length && j.hashrates?.length) points.push(...j.hashrates);
+        }
+      } catch {
+        // keep 0
+      }
+    }
 
     return { hashrates: points, currentHashrate };
   });
+
 
 export const getNetworkPeers = createServerFn({ method: "GET" }).handler(
   async (): Promise<LegacyPeer[]> => {
