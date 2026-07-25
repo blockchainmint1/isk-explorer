@@ -3,15 +3,16 @@ export function Logo({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <LogoMark className="size-6" />
       <span className="font-semibold tracking-tight text-base leading-none">
-        <span className="text-foreground">TEXIT</span>
-        <span className="text-primary">coin</span>
+        <span className="text-foreground">Iskander</span>
+        <span className="text-primary">Coin</span>
       </span>
     </span>
   );
 }
 
 export function LogoMark({ className = "" }: { className?: string }) {
-  // Stylized lone-star / ISK diamond mark
+  // Stylized ISK sunburst / diamond mark
+
   return (
     <svg
       viewBox="0 0 32 32"
