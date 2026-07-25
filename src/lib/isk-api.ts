@@ -3,7 +3,7 @@
 // headers on several endpoints which the browser rejects. On the server we
 // call the upstream directly.
 const BASE =
-  typeof window === "undefined" ? "https://api.mempool.texitcoin.org" : "";
+  typeof window === "undefined" ? "https://api.mempool.iskandercoin.com" : "";
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}${path}`);
@@ -167,8 +167,8 @@ export interface RewardStats {
 // ----- formatters -----
 
 export function formatSats(sats: number): string {
-  const txc = sats / 1e8;
-  return `${txc.toLocaleString(undefined, { maximumFractionDigits: 8 })} TXC`;
+  const isk = sats / 1e8;
+  return `${isk.toLocaleString(undefined, { maximumFractionDigits: 8 })} ISK`;
 }
 
 export function formatBytes(n: number): string {

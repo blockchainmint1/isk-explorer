@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { api } from "@/lib/txc-api";
+import { api } from "@/lib/isk-api";
 
 export function SearchBar({ size = "md" }: { size?: "md" | "lg" }) {
   const navigate = useNavigate();

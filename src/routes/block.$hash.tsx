@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQuery } from "@tanstack/react-query";
-import { api, formatBytes, formatSats, shortHash } from "@/lib/txc-api";
+import { api, formatBytes, formatSats, shortHash } from "@/lib/isk-api";
 import { HashLink } from "@/components/HashLink";
 import { TimeAgo } from "@/components/TimeAgo";
 
@@ -20,10 +20,10 @@ const tipQO = queryOptions({
 export const Route = createFileRoute("/block/$hash")({
   head: ({ params }) => ({
     meta: [
-      { title: `Block ${shortHash(params.hash)} — TXC Explorer` },
+      { title: `Block ${shortHash(params.hash)} — ISK Explorer` },
       {
         name: "description",
-        content: `TEXITcoin block ${params.hash} — full block details, transactions, and metadata.`,
+        content: `Iskander Coin block ${params.hash} — full block details, transactions, and metadata.`,
       },
     ],
   }),

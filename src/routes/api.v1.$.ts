@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const NEW_API = "https://api.mempool.texitcoin.org";
+const NEW_API = "https://api.mempool.iskandercoin.com";
 
 // Same-origin proxy for the mempool node's /api/v1/* surface. The upstream
 // emits duplicate Access-Control-Allow-Origin headers on several endpoints

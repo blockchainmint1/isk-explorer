@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { api, formatBytes, formatSats, shortHash, timeAgo } from "@/lib/txc-api";
+import { api, formatBytes, formatSats, shortHash, timeAgo } from "@/lib/isk-api";
 import { HashLink } from "@/components/HashLink";
 
 const txQO = (txid: string) =>
@@ -9,10 +9,10 @@ const txQO = (txid: string) =>
 export const Route = createFileRoute("/tx/$txid")({
   head: ({ params }) => ({
     meta: [
-      { title: `Tx ${shortHash(params.txid)} — TXC Explorer` },
+      { title: `Tx ${shortHash(params.txid)} — ISK Explorer` },
       {
         name: "description",
-        content: `TEXITcoin transaction ${params.txid} — inputs, outputs, fee, and confirmation status.`,
+        content: `Iskander Coin transaction ${params.txid} — inputs, outputs, fee, and confirmation status.`,
       },
     ],
   }),

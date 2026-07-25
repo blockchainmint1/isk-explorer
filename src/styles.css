@@ -100,7 +100,7 @@
   --font-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
 }
 
-/* ── Dark theme (TXC branded) ── */
+/* ── Dark theme (ISK branded) ── */
 .dark {
   --background: oklch(0.14 0.008 30);
   --foreground: oklch(0.97 0.008 80);

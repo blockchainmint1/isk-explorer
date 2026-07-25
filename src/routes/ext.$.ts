@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 // Mirror the legacy Iquidus /ext/* API surface. Everything is answered from
-// txcd RPC + the mempool API so this survives cutting the DNS over from the
-// old explorer.texitcoin.org box. Where the old JSON shape is impractical
+// the node RPC + the mempool API so this survives cutting the DNS over from the
+// old explorer.iskandercoin.com box. Where the old JSON shape is impractical
 // to reproduce byte-for-byte (address/tx shims), we return a sensible modern
 // JSON payload — "good enough" per the migration brief.
 
-const MEMPOOL = "https://api.mempool.texitcoin.org";
+const MEMPOOL = "https://api.mempool.iskandercoin.com";
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -49,7 +49,7 @@ async function mempool(path: string): Promise<Response> {
 }
 
 async function handle(path: string, url: URL): Promise<Response> {
-  const { rpcCalls } = await import("@/lib/txc-rpc.server");
+  const { rpcCalls } = await import("@/lib/isk-rpc.server");
   const parts = path.split("/").filter(Boolean);
   const head = parts[0] ?? "";
 
@@ -100,7 +100,7 @@ async function handle(path: string, url: URL): Promise<Response> {
     }
 
     case "getbalance": {
-      // /ext/getbalance/{address} → balance in TXC (decimal string).
+      // /ext/getbalance/{address} → balance in ISK (decimal string).
       const address = parts[1];
       if (!address) return text("address required", 400);
       const res = await fetch(`${MEMPOOL}/api/v1/address/${address}`);

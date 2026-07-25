@@ -13,16 +13,16 @@ const movementQO = queryOptions({
 export const Route = createFileRoute("/movement")({
   head: () => ({
     meta: [
-      { title: "Coin Movements — TXC Explorer" },
+      { title: "Coin Movements — ISK Explorer" },
       {
         name: "description",
         content:
-          "Large TEXITcoin movements — transactions of 5,000 TXC or more, sorted newest first.",
+          "Large Iskander Coin movements — transactions of 5,000 ISK or more, sorted newest first.",
       },
-      { property: "og:title", content: "TEXITcoin Coin Movements" },
+      { property: "og:title", content: "Iskander Coin Coin Movements" },
       {
         property: "og:description",
-        content: "Whale-watch the TEXITcoin network. Transactions of 5,000 TXC or more.",
+        content: "Whale-watch the Iskander Coin network. Transactions of 5,000 ISK or more.",
       },
     ],
   }),
@@ -41,7 +41,7 @@ function MovementPage() {
           Large coin movements
         </h1>
         <p className="text-sm text-muted-foreground max-w-xl">
-          Transactions where 5,000 TXC or more moved in a single transaction.
+          Transactions where 5,000 ISK or more moved in a single transaction.
           Newest first.
         </p>
       </div>
@@ -82,7 +82,7 @@ function MovementPage() {
                   {t.amount.toLocaleString(undefined, {
                     maximumFractionDigits: 4,
                   })}{" "}
-                  <span className="text-muted-foreground">TXC</span>
+                  <span className="text-muted-foreground">ISK</span>
                 </td>
                 <td className="px-4 py-2 text-right font-mono text-muted-foreground">
                   <TimeAgo unix={t.timestamp} />

@@ -11,19 +11,19 @@ import { StatTile } from "@/components/StatTile";
 import { SparkChart } from "@/components/SparkChart";
 
 const marketQO = queryOptions({
-  queryKey: ["market", "txc"],
+  queryKey: ["market", "isk"],
   queryFn: () => getMarketData(),
   refetchInterval: 60_000,
   staleTime: 30_000,
 });
 const historyQO = queryOptions({
-  queryKey: ["market", "txc", "history"],
+  queryKey: ["market", "isk", "history"],
   queryFn: () => getPriceHistory(),
   refetchInterval: 5 * 60_000,
   staleTime: 60_000,
 });
 const tickersQO = queryOptions({
-  queryKey: ["market", "txc", "tickers"],
+  queryKey: ["market", "isk", "tickers"],
   queryFn: () => getMarketTickers(),
   refetchInterval: 5 * 60_000,
   staleTime: 60_000,
@@ -38,17 +38,17 @@ const supplyQO = queryOptions({
 export const Route = createFileRoute("/markets")({
   head: () => ({
     meta: [
-      { title: "TXC Markets — Price, Volume & Exchanges" },
+      { title: "ISK Markets — Price, Volume & Exchanges" },
       {
         name: "description",
         content:
-          "Live TEXITcoin price, market cap, 24h volume, 30-day history, and where to trade TXC.",
+          "Live Iskander Coin price, market cap, 24h volume, 30-day history, and where to trade ISK.",
       },
-      { property: "og:title", content: "TEXITcoin Markets" },
+      { property: "og:title", content: "Iskander Coin Markets" },
       {
         property: "og:description",
         content:
-          "Live TXC price, volume, market cap, and a list of exchanges trading TEXITcoin.",
+          "Live ISK price, volume, market cap, and a list of exchanges trading Iskander Coin.",
       },
     ],
   }),
@@ -94,7 +94,7 @@ function MarketsPage() {
           <div>
             <span className="label-eyebrow">Markets</span>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
-              TEXITcoin markets
+              Iskander Coin markets
             </h1>
           </div>
           <span className="text-[10px] tracking-widest text-muted-foreground/70 font-mono uppercase">
@@ -103,7 +103,7 @@ function MarketsPage() {
           </span>
         </div>
         <p className="text-sm text-muted-foreground max-w-2xl">
-          Live price, volume, and where TXC changes hands.
+          Live price, volume, and where ISK changes hands.
         </p>
       </div>
 
@@ -132,7 +132,7 @@ function MarketsPage() {
         />
         <StatTile
           label="Circulating"
-          value={`${Math.round(circulating).toLocaleString()} TXC`}
+          value={`${Math.round(circulating).toLocaleString()} ISK`}
           sub={
             market.maxSupply
               ? `of ${Math.round(market.maxSupply).toLocaleString()} max`
@@ -187,12 +187,12 @@ function MarketsPage() {
           the exchange and pair before sending funds. Want your exchange
           listed? Ping us at{" "}
           <a
-            href="https://texitcoin.org"
+            href="https://iskandercoin.com"
             target="_blank"
             rel="noreferrer"
             className="text-primary hover:underline"
           >
-            texitcoin.org
+            iskandercoin.com
           </a>
           .
         </p>

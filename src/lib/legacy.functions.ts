@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-// All data here is sourced from txcd RPC (via `@/lib/txc-rpc.server`) or the
-// mempool API — never from the old explorer.texitcoin.org box — so this app
+// All data here is sourced from the node RPC (via `@/lib/isk-rpc.server`) or the
+// mempool API — never from the old explorer.iskandercoin.com box — so this app
 // keeps working after DNS moves to it.
 
 export interface LegacyPeer {
@@ -32,14 +32,14 @@ export interface RichlistEntry {
 
 export const getConnectionCount = createServerFn({ method: "GET" }).handler(
   async () => {
-    const { rpcCalls } = await import("./txc-rpc.server");
+    const { rpcCalls } = await import("./isk-rpc.server");
     return (await rpcCalls.getconnectioncount().catch(() => 0)) || 0;
   },
 );
 
 export const getNetworkHashps = createServerFn({ method: "GET" }).handler(
   async () => {
-    const { rpcCalls } = await import("./txc-rpc.server");
+    const { rpcCalls } = await import("./isk-rpc.server");
     return (await rpcCalls.getnetworkhashps().catch(() => 0)) || 0;
   },
 );
@@ -47,11 +47,11 @@ export const getNetworkHashps = createServerFn({ method: "GET" }).handler(
 export const getMoneySupply = createServerFn({ method: "GET" }).handler(
   async () => {
     // Prefer the mempool indexer's supply endpoint — it's a fast lookup and
-    // keeps this app pointed at api.mempool.texitcoin.org rather than
+    // keeps this app pointed at api.mempool.iskandercoin.com rather than
     // depending on a direct RPC round trip for a value we read on every load.
     try {
       const res = await fetch(
-        "https://api.mempool.texitcoin.org/api/address/_supply",
+        "https://api.mempool.iskandercoin.com/api/address/_supply",
         { headers: { accept: "application/json" } },
       );
       if (res.ok) {
@@ -64,7 +64,7 @@ export const getMoneySupply = createServerFn({ method: "GET" }).handler(
     } catch {
       // fall through to RPC
     }
-    const { rpcCalls } = await import("./txc-rpc.server");
+    const { rpcCalls } = await import("./isk-rpc.server");
     const info = await rpcCalls.gettxoutsetinfo().catch(() => null);
     return info?.total_amount ?? 0;
   },
@@ -90,7 +90,7 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
     // period and filter down to the last 7 days when needed.
     const upstreamPeriod = data.period === "7d" ? "1m" : data.period;
     const res = await fetch(
-      `https://api.mempool.texitcoin.org/api/v1/mining/difficulty-adjustments/${upstreamPeriod}`,
+      `https://api.mempool.iskandercoin.com/api/v1/mining/difficulty-adjustments/${upstreamPeriod}`,
       { headers: { accept: "application/json" } },
     );
     if (!res.ok) return { hashrates: [], currentHashrate: 0 };
@@ -114,15 +114,16 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
       points.push({ timestamp: tNow, avgHashrate: hashrate });
     }
     // Current hashrate: use the most recent difficulty against the target
-    // block time (600s for TXC), matching what `getnetworkhashps` reports.
+    // block time (180s — Iskander Coin mines 3-minute blocks).
     const latest = sorted[sorted.length - 1];
-    const currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 600 : 0;
+    const currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 180 : 0;
+
     return { hashrates: points, currentHashrate };
   });
 
 export const getNetworkPeers = createServerFn({ method: "GET" }).handler(
   async (): Promise<LegacyPeer[]> => {
-    const { rpcCalls } = await import("./txc-rpc.server");
+    const { rpcCalls } = await import("./isk-rpc.server");
     const peers = await rpcCalls.getpeerinfo().catch(() => []);
     return peers.map((p) => {
       const [addr, port] = (p.addr ?? "").split(":");
@@ -171,7 +172,7 @@ export const getRichlist = createServerFn({ method: "GET" })
     indexedTip: number;
   }> => {
     const res = await fetch(
-      `https://api.mempool.texitcoin.org/api/address/_richlist?limit=${data.count}`,
+      `https://api.mempool.iskandercoin.com/api/address/_richlist?limit=${data.count}`,
       { headers: { accept: "application/json" } },
     );
     if (!res.ok) return { entries: [], source: "none", supplySats: 0, indexedTip: 0 };
@@ -180,7 +181,7 @@ export const getRichlist = createServerFn({ method: "GET" })
     let supplyTxc = 0;
     try {
       const sres = await fetch(
-        "https://api.mempool.texitcoin.org/api/address/_supply",
+        "https://api.mempool.iskandercoin.com/api/address/_supply",
         { headers: { accept: "application/json" } },
       );
       if (sres.ok) {

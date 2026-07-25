@@ -10,17 +10,17 @@ import {
 export const Route = createFileRoute("/claim")({
   head: () => ({
     meta: [
-      { title: "Address Directory — TXC Explorer" },
+      { title: "Address Directory — ISK Explorer" },
       {
         name: "description",
         content:
-          "Directory of known TEXITcoin addresses — system, team, exchange, and community wallets — plus how to claim your own.",
+          "Directory of known Iskander Coin addresses — system, team, exchange, and community wallets — plus how to claim your own.",
       },
-      { property: "og:title", content: "TEXITcoin Address Directory" },
+      { property: "og:title", content: "Iskander Coin Address Directory" },
       {
         property: "og:description",
         content:
-          "Known TEXITcoin system, team, exchange, and community wallets.",
+          "Known Iskander Coin system, team, exchange, and community wallets.",
       },
     ],
   }),
@@ -42,7 +42,7 @@ function ClaimPage() {
           Known addresses
         </h1>
         <p className="text-muted-foreground text-sm max-w-2xl">
-          Publicly labeled TEXITcoin addresses — protocol wallets, team
+          Publicly labeled Iskander Coin addresses — protocol wallets, team
           reserves, exchanges, and pools. Every address links through to its
           full history on the explorer.
         </p>
@@ -112,7 +112,7 @@ function ClaimPage() {
         <div className="space-y-1">
           <span className="label-eyebrow">Look up an address</span>
           <p className="text-xs text-muted-foreground">
-            Paste any TEXITcoin address to see its balance and history.
+            Paste any Iskander Coin address to see its balance and history.
           </p>
         </div>
         <form
@@ -123,7 +123,7 @@ function ClaimPage() {
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            placeholder="Enter TXC address..."
+            placeholder="Enter ISK address..."
             className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
           />
           <Link
@@ -139,15 +139,15 @@ function ClaimPage() {
       <section className="space-y-3">
         <h2 className="label-eyebrow">Claim your address</h2>
         <p className="text-sm text-muted-foreground max-w-2xl">
-          Own a TEXITcoin address and want it labeled here? Message-signature
+          Own a Iskander Coin address and want it labeled here? Message-signature
           verification is on the roadmap. For now, reach out at{" "}
           <a
-            href="https://texitcoin.org"
+            href="https://iskandercoin.com"
             target="_blank"
             rel="noreferrer"
             className="text-primary hover:underline"
           >
-            texitcoin.org
+            iskandercoin.com
           </a>{" "}
           with your address, a display name, and a signed message proving
           ownership.
@@ -161,7 +161,7 @@ function ClaimPage() {
           <StepCard
             step="2"
             title="Sign with wallet"
-            desc="Use Sign Message in the TEXITcoin wallet to sign it with your private key."
+            desc="Use Sign Message in the Iskander Coin wallet to sign it with your private key."
           />
           <StepCard
             step="3"

@@ -3,15 +3,15 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy — TXC Explorer" },
+      { title: "Privacy — ISK Explorer" },
       {
         name: "description",
-        content: "Privacy policy for the TXC Explorer block explorer.",
+        content: "Privacy policy for the ISK Explorer block explorer.",
       },
-      { property: "og:title", content: "TXC Explorer — Privacy" },
+      { property: "og:title", content: "ISK Explorer — Privacy" },
       {
         property: "og:description",
-        content: "We don't track you. Read how the TXC Explorer handles data.",
+        content: "We don't track you. Read how the ISK Explorer handles data.",
       },
     ],
   }),
@@ -31,7 +31,7 @@ function PrivacyPage() {
 
       <div className="prose-invert space-y-4 text-sm text-muted-foreground leading-relaxed">
         <p>
-          TXC Explorer is a stateless front-end for the public TEXITcoin
+          ISK Explorer is a stateless front-end for the public Iskander Coin
           mempool API. We don't run accounts, we don't run ads, and we don't
           set tracking cookies.
         </p>
@@ -51,9 +51,9 @@ function PrivacyPage() {
         </h2>
         <p>
           Block, transaction, and mempool data are fetched from{" "}
-          <span className="font-mono">api.mempool.texitcoin.org</span>. Network
+          <span className="font-mono">api.mempool.iskandercoin.com</span>. Network
           peer, hashrate, supply, and large-movement data are proxied through
-          this site from <span className="font-mono">explorer.texitcoin.org</span>.
+          this site from <span className="font-mono">explorer.iskandercoin.com</span>.
           USD market data is fetched from CoinGecko.
         </p>
         <p>
@@ -75,12 +75,12 @@ function PrivacyPage() {
         <p>
           For anything else, reach out via{" "}
           <a
-            href="https://texitcoin.org"
+            href="https://iskandercoin.com"
             className="text-primary hover:underline"
             target="_blank"
             rel="noreferrer"
           >
-            texitcoin.org
+            iskandercoin.com
           </a>
           .
         </p>

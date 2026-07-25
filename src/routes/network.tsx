@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQuery } from "@tanstack/react-query";
-import { api, formatHashrate } from "@/lib/txc-api";
+import { api, formatHashrate } from "@/lib/isk-api";
 import {
   getNetworkPeers,
   getConnectionCount,
@@ -33,17 +33,17 @@ const diffQO = queryOptions({
 export const Route = createFileRoute("/network")({
   head: () => ({
     meta: [
-      { title: "Network Peers — TXC Explorer" },
+      { title: "Network Peers — ISK Explorer" },
       {
         name: "description",
         content:
-          "TEXITcoin network peers, connection counts, hashrate, and addnode entries for your wallet.",
+          "Iskander Coin network peers, connection counts, hashrate, and addnode entries for your wallet.",
       },
-      { property: "og:title", content: "TEXITcoin Network Peers" },
+      { property: "og:title", content: "Iskander Coin Network Peers" },
       {
         property: "og:description",
         content:
-          "Live peer list, geography, and addnode lines for the TEXITcoin network.",
+          "Live peer list, geography, and addnode lines for the Iskander Coin network.",
       },
     ],
   }),
@@ -69,7 +69,7 @@ function NetworkPage() {
         <span className="label-eyebrow">Network</span>
         <h1 className="text-3xl font-semibold tracking-tight">Peers & nodes</h1>
         <p className="text-sm text-muted-foreground max-w-xl">
-          TEXITcoin network peers that have connected to the explorer node in the
+          Iskander Coin network peers that have connected to the explorer node in the
           last 24 hours. Use the addnode lines below to bootstrap your wallet.
         </p>
       </div>
@@ -156,7 +156,7 @@ function NetworkPage() {
       <section className="space-y-3">
         <h2 className="label-eyebrow">addnode lines</h2>
         <p className="text-xs text-muted-foreground">
-          Paste these into your <span className="font-mono">texitcoin.conf</span>{" "}
+          Paste these into your <span className="font-mono">iskandercoin.conf</span>{" "}
           and restart your wallet to bootstrap connections.
         </p>
         <pre className="border border-border bg-card p-4 text-xs font-mono overflow-x-auto">

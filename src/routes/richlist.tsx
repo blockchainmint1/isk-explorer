@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getRichlist } from "@/lib/legacy.functions";
-import { formatSats } from "@/lib/txc-api";
+import { formatSats } from "@/lib/isk-api";
 import { useState, useMemo } from "react";
 import {
   PieChart,
@@ -21,10 +21,10 @@ const richlistQO = queryOptions({
 export const Route = createFileRoute("/richlist")({
   head: () => ({
     meta: [
-      { title: "Richlist — TXC Explorer" },
+      { title: "Richlist — ISK Explorer" },
       {
         name: "description",
-        content: "Top 100 richest TEXITcoin (TXC) addresses by balance.",
+        content: "Top 100 richest Iskander Coin (ISK) addresses by balance.",
       },
     ],
   }),
@@ -67,7 +67,7 @@ function RichlistPage() {
           Richlist
         </h1>
         <p className="text-muted-foreground text-sm max-w-xl">
-          The richest TEXITcoin addresses ranked by confirmed on-chain balance.
+          The richest Iskander Coin addresses ranked by confirmed on-chain balance.
         </p>
       </div>
 
@@ -235,7 +235,7 @@ function ComingSoon() {
         This page will auto-populate once the upstream richlist data source is available.
       </p>
       <p className="text-xs text-muted-foreground/60 font-mono">
-        Data source: explorer.texitcoin.org (currently unavailable)
+        Data source: explorer.iskandercoin.com (currently unavailable)
       </p>
     </div>
   );

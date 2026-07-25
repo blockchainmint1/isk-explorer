@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { timeAgo } from "@/lib/txc-api";
+import { timeAgo } from "@/lib/isk-api";
 
 /**
  * Client-only relative timestamp.

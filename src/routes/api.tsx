@@ -3,17 +3,17 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api")({
   head: () => ({
     meta: [
-      { title: "API — TXC Explorer" },
+      { title: "API — ISK Explorer" },
       {
         name: "description",
         content:
-          "Public REST API endpoints for TEXITcoin network data — blocks, transactions, mempool, fees, and difficulty.",
+          "Public REST API endpoints for Iskander Coin network data — blocks, transactions, mempool, fees, and difficulty.",
       },
-      { property: "og:title", content: "TEXITcoin Explorer API" },
+      { property: "og:title", content: "Iskander Coin Explorer API" },
       {
         property: "og:description",
         content:
-          "Public REST endpoints for TEXITcoin: blocks, transactions, mempool, fees.",
+          "Public REST endpoints for Iskander Coin: blocks, transactions, mempool, fees.",
       },
     ],
   }),
@@ -27,10 +27,10 @@ type Group = {
   endpoints: { method: "GET"; path: string; description: string; example?: string }[];
 };
 
-const BASE = "https://api.mempool.texitcoin.org";
+const BASE = "https://api.mempool.iskandercoin.com";
 // Legacy Iquidus-style endpoints are mirrored by this explorer (same origin)
 // and proxied to the old node — they do NOT live on the mempool API host.
-const LEGACY_BASE = "https://explorer2.texitcoin.org";
+const LEGACY_BASE = "https://explorer2.iskandercoin.com";
 
 const groups: Group[] = [
   {
@@ -55,7 +55,7 @@ const groups: Group[] = [
   },
   {
     title: "Addresses",
-    description: "Balances and history for any TXC address.",
+    description: "Balances and history for any ISK address.",
     endpoints: [
       { method: "GET", path: "/api/v1/address/{address}", description: "Balance and tx counts (chain + mempool)." },
       { method: "GET", path: "/api/v1/address/{address}/txs", description: "Recent transactions for an address." },
@@ -65,7 +65,7 @@ const groups: Group[] = [
   {
     title: "Legacy explorer endpoints",
     description:
-      "Mirrors of the old explorer.texitcoin.org Iquidus API. Kept live so anything still pointing at the old host keeps working.",
+      "Mirrors of the old explorer.iskandercoin.com Iquidus API. Kept live so anything still pointing at the old host keeps working.",
     base: LEGACY_BASE,
     endpoints: [
       { method: "GET", path: "/api/getdifficulty", description: "Current network difficulty." },
@@ -74,12 +74,12 @@ const groups: Group[] = [
       { method: "GET", path: "/api/getblockhash?index={h}", description: "Block hash for a height." },
       { method: "GET", path: "/api/getblock?hash={h}", description: "Raw block by hash." },
       { method: "GET", path: "/api/getrawtransaction?txid={id}&decrypt=1", description: "Raw transaction." },
-      { method: "GET", path: "/api/getmoneysupply", description: "Circulating supply (TXC)." },
+      { method: "GET", path: "/api/getmoneysupply", description: "Circulating supply (ISK)." },
       { method: "GET", path: "/api/getnetworkhashps", description: "Network hashrate (H/s)." },
       { method: "GET", path: "/api/getvotelist", description: "Current vote list." },
-      { method: "GET", path: "/api/getmasternodecount", description: "Masternode count (0 for TXC)." },
+      { method: "GET", path: "/api/getmasternodecount", description: "Masternode count (0 for ISK)." },
       { method: "GET", path: "/ext/getmoneysupply", description: "Circulating supply." },
-      { method: "GET", path: "/ext/getlasttxs/0/{min}/{count}", description: "Recent large movements ≥ min TXC." },
+      { method: "GET", path: "/ext/getlasttxs/0/{min}/{count}", description: "Recent large movements ≥ min ISK." },
       { method: "GET", path: "/ext/getnetworkpeers", description: "Known peers." },
       { method: "GET", path: "/ext/getcurrentprice", description: "Current USD price." },
       { method: "GET", path: "/ext/getaddress/{hash}", description: "Address info from the legacy index." },
@@ -119,7 +119,7 @@ function ApiPage() {
         <span className="label-eyebrow">Developers</span>
         <h1 className="text-3xl font-semibold tracking-tight">Public API</h1>
         <p className="text-sm text-muted-foreground max-w-2xl">
-          The TEXITcoin mempool node speaks an Esplora / mempool.space-compatible
+          The Iskander Coin mempool node speaks an Esplora / mempool.space-compatible
           REST API. Everything is open, no key required, CORS is wide open.
         </p>
       </div>
@@ -130,12 +130,12 @@ function ApiPage() {
           <code className="font-mono text-sm text-primary">{BASE}</code>
         </div>
         <a
-          href="https://texitcoin.org/build"
+          href="https://iskandercoin.com/build"
           target="_blank"
           rel="noreferrer"
           className="text-xs text-muted-foreground hover:text-foreground underline"
         >
-          More on texitcoin.org/build →
+          More on iskandercoin.com/build →
         </a>
       </div>
 
@@ -183,7 +183,7 @@ function ApiPage() {
           </li>
           <li>
             The same endpoints are also served on this domain (
-            <span className="font-mono">explorer2.texitcoin.org</span>) so you
+            <span className="font-mono">explorer2.iskandercoin.com</span>) so you
             can point at either host.
           </li>
           <li>

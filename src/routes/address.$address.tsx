@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
-import { api, formatSats, shortHash, timeAgo } from "@/lib/txc-api";
+import { api, formatSats, shortHash, timeAgo } from "@/lib/isk-api";
 import { HashLink } from "@/components/HashLink";
 import { Copy, Check } from "lucide-react";
 import { useState } from "react";
@@ -23,10 +23,10 @@ const addrTxsQO = (address: string) =>
 export const Route = createFileRoute("/address/$address")({
   head: ({ params }) => ({
     meta: [
-      { title: `Address ${shortHash(params.address, 6, 6)} — TXC Explorer` },
+      { title: `Address ${shortHash(params.address, 6, 6)} — ISK Explorer` },
       {
         name: "description",
-        content: `TEXITcoin address ${params.address} — balance, transaction count, and recent history.`,
+        content: `Iskander Coin address ${params.address} — balance, transaction count, and recent history.`,
       },
     ],
   }),
@@ -54,7 +54,7 @@ function AddressPage() {
               : "Couldn't load this address."}
           </p>
           <p className="text-xs text-muted-foreground">
-            The TXC mempool backend currently runs against bitcoind without an
+            The ISK mempool backend currently runs against bitcoind without an
             address index. Try searching by block height, block hash, or txid
             instead.
           </p>
