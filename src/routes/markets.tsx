@@ -80,12 +80,8 @@ function MarketsPage() {
   const change = market.priceChange24h;
   const changeColor = change >= 0 ? "text-emerald-400" : "text-destructive";
   const changeSign = change >= 0 ? "+" : "";
-  const source =
-    market.source === "coinmarketcap"
-      ? "via CoinMarketCap"
-      : market.source === "coingecko"
-        ? "via CoinGecko"
-        : "no source";
+  const source = marketSourceLabel(market.source);
+
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 space-y-10">
