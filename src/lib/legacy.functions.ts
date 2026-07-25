@@ -51,7 +51,7 @@ export const getMoneySupply = createServerFn({ method: "GET" }).handler(
     // depending on a direct RPC round trip for a value we read on every load.
     try {
       const res = await fetch(
-        "https://api.mempool.iskandercoin.com/api/address/_supply",
+        "https://api.mempool.iskandercoin.com/api/v1/supply",
         { headers: { accept: "application/json" } },
       );
       if (res.ok) {
@@ -70,14 +70,18 @@ export const getMoneySupply = createServerFn({ method: "GET" }).handler(
   },
 );
 
-// Hashrate history derived from the mempool indexer's difficulty-adjustment
-// series. The `/api/v1/mining/hashrate/*` endpoint returns an empty hashrate
-// array on this node, so we compute it ourselves:
-//   H ≈ difficulty * 2^32 / avg_block_time
-// Between two adjacent retargets the difficulty in effect is the *older*
-// entry's value, and avg_block_time is (t_new - t_old) / (h_new - h_old).
-type Adjustment = [time: number, height: number, difficulty: number, adjustment: number];
+// Hashrate history straight from the ISK indexer:
+//   GET /api/v1/mining/hashrate?window=1d|1w|1m|3m|1y
+// It computes hashrate = difficulty * 2^32 / avg_block_time from block headers.
 type HashratePeriod = "7d" | "1m" | "3m" | "6m" | "1y" | "3y";
+const HASHRATE_WINDOW: Record<HashratePeriod, string> = {
+  "7d": "1w",
+  "1m": "1m",
+  "3m": "3m",
+  "6m": "1y",
+  "1y": "1y",
+  "3y": "1y",
+};
 export const getHashrateHistory = createServerFn({ method: "GET" })
   .inputValidator((input: { period?: HashratePeriod } | undefined) => ({
     period: input?.period ?? "7d",
@@ -85,62 +89,36 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<{
     hashrates: { timestamp: number; avgHashrate: number }[];
     currentHashrate: number;
+    currentDifficulty?: number;
   }> => {
-    // The mempool endpoint doesn't support a true 7d window; request a wider
-    // period and filter down to the last 7 days when needed.
-    const upstreamPeriod = data.period === "7d" ? "1m" : data.period;
-    const res = await fetch(
-      `https://api.mempool.iskandercoin.com/api/v1/mining/difficulty-adjustments/${upstreamPeriod}`,
-      { headers: { accept: "application/json" } },
-    );
-    const raw = res.ok ? ((await res.json()) as Adjustment[]) : [];
-
-    // Sort ascending by time so we can walk pairs chronologically.
-    let sorted = [...raw].sort((a, b) => a[0] - b[0]);
-    if (data.period === "7d") {
-      const latest = sorted[sorted.length - 1]?.[0] ?? 0;
-      const cutoff = latest - 7 * 24 * 60 * 60;
-      sorted = sorted.filter(([t]) => t >= cutoff);
-    }
-    const points: { timestamp: number; avgHashrate: number }[] = [];
-    for (let i = 1; i < sorted.length; i++) {
-      const [tPrev, hPrev, dPrev] = sorted[i - 1];
-      const [tNow, hNow] = sorted[i];
-      const dt = tNow - tPrev;
-      const dh = hNow - hPrev;
-      if (dt <= 0 || dh <= 0) continue;
-      const avgBlockTime = dt / dh;
-      const hashrate = (dPrev * Math.pow(2, 32)) / avgBlockTime;
-      points.push({ timestamp: tNow, avgHashrate: hashrate });
-    }
-    // Current hashrate: use the most recent difficulty against the target
-    // block time (180s — Iskander Coin mines 3-minute blocks).
-    const latest = sorted[sorted.length - 1];
-    let currentHashrate = latest ? (latest[2] * Math.pow(2, 32)) / 180 : 0;
-
-    // The difficulty-adjustments feed is empty on this node; fall back to the
-    // mining hashrate endpoint so the tile still shows a live figure.
-    if (!currentHashrate) {
-      try {
-        const alt = await fetch(
-          "https://api.mempool.iskandercoin.com/api/v1/mining/hashrate/3d",
-          { headers: { accept: "application/json" } },
-        );
-        if (alt.ok) {
-          const j = (await alt.json()) as {
-            currentHashrate?: number;
-            hashrates?: { timestamp: number; avgHashrate: number }[];
-          };
-          currentHashrate = j.currentHashrate ?? 0;
-          if (!points.length && j.hashrates?.length) points.push(...j.hashrates);
-        }
-      } catch {
-        // keep 0
+    const window = HASHRATE_WINDOW[data.period] ?? "1w";
+    try {
+      const res = await fetch(
+        `https://api.mempool.iskandercoin.com/api/v1/mining/hashrate?window=${window}`,
+        { headers: { accept: "application/json" } },
+      );
+      if (res.ok) {
+        const j = (await res.json()) as {
+          currentHashrate?: number;
+          currentDifficulty?: number;
+          hashrates?: { timestamp: number; avgHashrate: number }[];
+        };
+        const points = (j.hashrates ?? [])
+          .filter((p) => p && p.timestamp > 0 && Number.isFinite(p.avgHashrate))
+          .sort((a, b) => a.timestamp - b.timestamp);
+        return {
+          hashrates: points,
+          currentHashrate:
+            j.currentHashrate ?? points[points.length - 1]?.avgHashrate ?? 0,
+          currentDifficulty: j.currentDifficulty,
+        };
       }
+    } catch {
+      // fall through
     }
-
-    return { hashrates: points, currentHashrate };
+    return { hashrates: [], currentHashrate: 0 };
   });
+
 
 
 export const getNetworkPeers = createServerFn({ method: "GET" }).handler(
