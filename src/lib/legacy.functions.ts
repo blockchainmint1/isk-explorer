@@ -93,8 +93,8 @@ export const getHashrateHistory = createServerFn({ method: "GET" })
       `https://api.mempool.iskandercoin.com/api/v1/mining/difficulty-adjustments/${upstreamPeriod}`,
       { headers: { accept: "application/json" } },
     );
-    if (!res.ok) return { hashrates: [], currentHashrate: 0 };
-    const raw = (await res.json()) as Adjustment[];
+    const raw = res.ok ? ((await res.json()) as Adjustment[]) : [];
+
     // Sort ascending by time so we can walk pairs chronologically.
     let sorted = [...raw].sort((a, b) => a[0] - b[0]);
     if (data.period === "7d") {
