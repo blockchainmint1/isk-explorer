@@ -13,8 +13,9 @@ import { SearchBar } from "@/components/SearchBar";
 import { StatTile } from "@/components/StatTile";
 import { HashLink } from "@/components/HashLink";
 import { formatUsd } from "@/lib/coingecko";
-import { getMarketData } from "@/lib/market.functions";
+import { getMarketData, marketSourceLabel } from "@/lib/market.functions";
 import { getPriceHistory } from "@/lib/market.functions";
+
 import {
   getMoneySupply,
   getNetworkHashps,
