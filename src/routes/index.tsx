@@ -91,7 +91,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
       },
     ],
   }),

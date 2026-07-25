@@ -81,14 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
       },
       { name: "author", content: "ISK Explorer" },
       { property: "og:title", content: "ISK Explorer — Iskander Coin Block Explorer" },
       {
         property: "og:description",
         content:
-          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -96,9 +96,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Browse blocks, transactions, and addresses on the Iskander Coin (ISK) network.",
+          "Live Iskander Coin (ISK) network stats and the latest confirmed blocks. Search by block, transaction, or address.",
       },
 
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2720f5d5-dcc1-4ef1-b291-553263c94c80/id-preview-25ac67f7--8d6eb6b3-b8e5-4432-97f2-2f4a5a466dad.lovable.app-1784948199440.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2720f5d5-dcc1-4ef1-b291-553263c94c80/id-preview-25ac67f7--8d6eb6b3-b8e5-4432-97f2-2f4a5a466dad.lovable.app-1784948199440.png" },
     ],
     links: [
       {
