@@ -63,11 +63,11 @@ The public ISK API supplies the main explorer data. Node-backed endpoints also n
 
 | Variable | Purpose |
 | :--- | :--- |
-| `TXC_RPC_ADDRESS` | ISK node RPC address, including its port; accepts a full HTTP(S) URL. |
-| `TXC_RPC_USER` | RPC username. |
-| `TXC_RPC_PASSWORD` | RPC password. |
+| `ISK_RPC_URL` | ISK node RPC address, including its port; accepts a full HTTP(S) URL. |
+| `ISK_RPC_USER` | RPC username. |
+| `ISK_RPC_PASS` | RPC password. |
 
-The `TXC_RPC_*` names are retained for compatibility; they connect to the **Iskander Coin** node.
+The `ISK_RPC_*` secrets connect to the **Iskander Coin** node; no legacy secret names are used as a fallback.
 
 In Lovable, enter credentials in **Project Settings → Secrets**. For local development, supply them through your local environment. Never commit credentials or put them in a `VITE_*` variable: those variables are public to the browser.
 

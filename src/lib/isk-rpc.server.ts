@@ -7,14 +7,14 @@ type RpcSuccess<T> = { result: T; error: null; id: string | number };
 type RpcFailure = { result: null; error: { code: number; message: string }; id: string | number };
 
 function baseUrl(): string {
-  const raw = process.env.TXC_RPC_ADDRESS ?? "";
-  if (!raw) throw new Error("TXC_RPC_ADDRESS not configured");
+  const raw = process.env.ISK_RPC_URL ?? "";
+  if (!raw) throw new Error("ISK_RPC_URL not configured");
   return /^https?:\/\//i.test(raw) ? raw.replace(/\/+$/, "") : `http://${raw.replace(/\/+$/, "")}`;
 }
 
 function authHeader(): string {
-  const user = process.env.TXC_RPC_USER ?? "";
-  const pass = process.env.TXC_RPC_PASSWORD ?? "";
+  const user = process.env.ISK_RPC_USER ?? "";
+  const pass = process.env.ISK_RPC_PASS ?? "";
   return "Basic " + Buffer.from(`${user}:${pass}`).toString("base64");
 }
 
